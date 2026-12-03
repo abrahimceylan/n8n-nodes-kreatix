@@ -1,0 +1,80 @@
+{
+  "name": "Kreatix: RSS item to LinkedIn and X",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## RSS item to LinkedIn and X\n\nEvery new item of an RSS feed goes out as a text post: the title, then the link.\n\n**Set up**\n1. RSS Feed Trigger: put in your feed address.\n2. Kreatix node: pick your LinkedIn and X channels.\n\nThe title is cut at 240 characters so the post fits on X. Text posts work on Facebook, LinkedIn and X only.",
+        "height": 320,
+        "width": 440
+      },
+      "id": "ff8e876b-d3de-4d75-bd72-1369d285b204",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "feedUrl": "https://example.com/feed.xml"
+      },
+      "id": "acb82e56-ad12-4c5b-bd11-3a052d74d481",
+      "name": "New RSS Item",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "target": "channels",
+        "channelIds": [],
+        "caption": "={{ ($json.title || '').trim().slice(0, 240) }}\n\n{{ $json.link }}",
+        "mediaUrl": "",
+        "publishMode": "now",
+        "dryRun": false,
+        "additionalFields": {}
+      },
+      "id": "7790745e-3f30-409b-898b-e8cd70e13d27",
+      "name": "Post the Text",
+      "type": "n8n-nodes-kreatix.kreatix",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "New RSS Item": {
+      "main": [
+        [
+          {
+            "node": "Post the Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}

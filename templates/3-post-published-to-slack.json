@@ -1,0 +1,79 @@
+{
+  "name": "Kreatix: published post to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Published post to Slack\n\nWhen Kreatix publishes a post, a Slack channel gets a message with the link to the post.\n\n**Set up**\n1. Kreatix Trigger: add your Kreatix API key. Leave Channels empty for all channels.\n2. Slack node: pick the Slack channel.\n3. Activate the workflow. n8n must be reachable at a public https address.",
+        "height": 320,
+        "width": 440
+      },
+      "id": "4e84d898-ada2-49d3-be0c-ef4b0b070c99",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "events": [
+          "post.published"
+        ],
+        "channelIds": []
+      },
+      "id": "52cb174a-62ef-49d0-be11-947756b6c2de",
+      "name": "Post Published",
+      "type": "n8n-nodes-kreatix.kreatixTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "text": "=Published on {{ $json.data.platform }} ({{ $json.data.channel }}): {{ $json.data.post_url }}\n{{ ($json.data.caption || '').slice(0, 200) }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "0aeb5439-78c0-4c4f-abf2-2c8acc32b42a",
+      "name": "Send to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Post Published": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}

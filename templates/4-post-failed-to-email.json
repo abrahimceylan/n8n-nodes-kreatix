@@ -1,0 +1,75 @@
+{
+  "name": "Kreatix: failed post email alert",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Failed post email alert\n\nWhen a post fails, you get an email with the channel, the planned time and the error.\n\n**Set up**\n1. Kreatix Trigger: add your Kreatix API key.\n2. Send Email node: add SMTP credentials and set the From and To addresses.\n3. Activate the workflow. n8n must be reachable at a public https address.",
+        "height": 320,
+        "width": 440
+      },
+      "id": "bac1f1d6-5f44-4a3b-a179-2c77f1cebd87",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "events": [
+          "post.failed"
+        ],
+        "channelIds": []
+      },
+      "id": "8be77913-f0f3-4f92-88fa-c062b29ae878",
+      "name": "Post Failed",
+      "type": "n8n-nodes-kreatix.kreatixTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@example.com",
+        "toEmail": "you@example.com",
+        "subject": "=Kreatix: post {{ $json.data.post_id }} failed on {{ $json.data.platform }}",
+        "emailFormat": "text",
+        "text": "=A post could not be published.\n\nChannel: {{ $json.data.channel }} ({{ $json.data.platform }})\nPlanned for: {{ $json.data.scheduled_at }}\nError: {{ $json.data.error }}\n\nCaption:\n{{ $json.data.caption }}\n\nPost ID: {{ $json.data.post_id }}\nOpen Kreatix: https://kreatix.cc",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "da3e7860-a710-4a20-974c-df9530d600f8",
+      "name": "Send the Alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Post Failed": {
+      "main": [
+        [
+          {
+            "node": "Send the Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}

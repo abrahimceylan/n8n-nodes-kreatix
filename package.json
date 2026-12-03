@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-kreatix",
+  "version": "0.1.0",
+  "description": "n8n nodes for Kreatix: schedule posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Threads, Bluesky, Telegram, Discord and Mastodon, upload videos, and start workflows when a post is published or fails.",
+  "license": "MIT",
+  "homepage": "https://kreatix.cc",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "kreatix",
+    "social media",
+    "scheduler",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook",
+    "linkedin",
+    "pinterest"
+  ],
+  "author": {
+    "name": "Kreatix",
+    "email": "support@kreatix.cc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abrahimceylan/n8n-nodes-kreatix.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/clean.mjs && tsc && node scripts/copy-assets.mjs",
+    "build:watch": "tsc --watch",
+    "test": "node --test test/package.test.mjs test/nodes.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/KreatixApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Kreatix/Kreatix.node.js",
+      "dist/nodes/KreatixTrigger/KreatixTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "*",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

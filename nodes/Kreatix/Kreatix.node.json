@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-kreatix.kreatix",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://kreatix.cc/settings/agent" }],
+		"primaryDocumentation": [{ "url": "https://kreatix.cc/docs/" }]
+	},
+	"alias": ["social media", "schedule", "post", "instagram", "tiktok", "youtube", "facebook", "linkedin", "pinterest", "twitter"]
+}

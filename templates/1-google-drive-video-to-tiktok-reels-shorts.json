@@ -1,0 +1,195 @@
+{
+  "name": "Kreatix: new Google Drive video to TikTok, Reels and Shorts",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## New Drive video to TikTok, Reels and Shorts\n\nWhen a video file lands in one Google Drive folder, n8n downloads it, uploads it to Kreatix and schedules it to a channel group at the next full hour.\n\n**Set up**\n1. Google Drive Trigger and Download: add your Google Drive credentials, pick the folder.\n2. Both Kreatix nodes: add your Kreatix API key.\n3. Schedule node: pick the group that holds your TikTok, Instagram and YouTube channels.\n\nThe file name (without the extension) becomes the caption and the YouTube title. Videos up to 500 MB.",
+        "height": 360,
+        "width": 440
+      },
+      "id": "cb6f6870-89f9-421f-9e4c-eb4c9893fab0",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "event": "fileCreated",
+        "options": {
+          "fileType": "all"
+        }
+      },
+      "id": "964943e8-3e86-4e0c-98f7-065a9983dab8",
+      "name": "New File in Folder",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ac656aee-3d7e-4696-9c6f-75bb04f5f531",
+              "leftValue": "={{ $json.mimeType }}",
+              "rightValue": "video/",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1b5a6b5c-15cb-4d35-9a2a-41b8e08c62cf",
+      "name": "Only Videos",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {}
+      },
+      "id": "5b0e8f2a-6c1d-4f3e-9a7b-2d4c6e8f0a11",
+      "name": "Download the Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "upload",
+        "binaryPropertyName": "data"
+      },
+      "id": "7c2f9b3d-8e4a-4b6c-a1d2-3e5f7a9b0c22",
+      "name": "Upload to Kreatix",
+      "type": "n8n-nodes-kreatix.kreatix",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "target": "group",
+        "groupId": "",
+        "caption": "={{ $('New File in Folder').item.json.name.replace(/\\.[^.]+$/, '') }}",
+        "mediaUrl": "={{ $json.media_url }}",
+        "publishMode": "schedule",
+        "publishAt": "={{ $now.plus({ hours: 1 }).startOf('hour').toISO() }}",
+        "dryRun": false,
+        "additionalFields": {
+          "tiktokPrivacy": "PUBLIC_TO_EVERYONE",
+          "tiktokMusicConfirmed": true,
+          "youtubeTitle": "={{ $('New File in Folder').item.json.name.replace(/\\.[^.]+$/, '').slice(0, 100) }}",
+          "youtubePrivacy": "public"
+        }
+      },
+      "id": "f3644dac-9993-4cf9-bde8-5a85af1e70cc",
+      "name": "Schedule at the Next Hour",
+      "type": "n8n-nodes-kreatix.kreatix",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "New File in Folder": {
+      "main": [
+        [
+          {
+            "node": "Only Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Videos": {
+      "main": [
+        [
+          {
+            "node": "Download the Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download the Video": {
+      "main": [
+        [
+          {
+            "node": "Upload to Kreatix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Kreatix": {
+      "main": [
+        [
+          {
+            "node": "Schedule at the Next Hour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}

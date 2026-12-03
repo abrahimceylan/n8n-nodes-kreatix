@@ -1,0 +1,97 @@
+{
+  "name": "Kreatix: Google Sheet row to scheduled post",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Google Sheet row to scheduled post\n\nEvery new row of a sheet becomes a scheduled post.\n\n**Columns**\n- `caption`: the text of the post\n- `video_link`: a video already in Kreatix, or a link to your own public YouTube, TikTok, Instagram or Facebook post\n- `time`: for example `2026-12-05 18:00` (read in the workflow time zone) or `2026-12-05T18:00:00+03:00`\n\n**Set up**\n1. Google Sheets Trigger: pick the document and the sheet.\n2. Kreatix node: pick the group to post to.\n\nDry Run is off, so rows are scheduled for real. Turn it on while you test.",
+        "height": 440,
+        "width": 440
+      },
+      "id": "f2dec951-896d-4080-9b52-6a8121b178ad",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "event": "rowAdded",
+        "options": {
+          "valueRender": "FORMATTED_VALUE"
+        }
+      },
+      "id": "0c5546e0-8e60-4fce-999b-c03b89f6311f",
+      "name": "New Row",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "target": "group",
+        "groupId": "",
+        "caption": "={{ $json.caption }}",
+        "mediaUrl": "={{ $json.video_link }}",
+        "publishMode": "schedule",
+        "publishAt": "={{ $json.time }}",
+        "dryRun": false,
+        "additionalFields": {
+          "tiktokPrivacy": "PUBLIC_TO_EVERYONE",
+          "tiktokMusicConfirmed": true
+        }
+      },
+      "id": "6870e189-ba7b-49b7-a635-a1be50951608",
+      "name": "Schedule the Post",
+      "type": "n8n-nodes-kreatix.kreatix",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "New Row": {
+      "main": [
+        [
+          {
+            "node": "Schedule the Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}
