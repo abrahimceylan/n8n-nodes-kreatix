@@ -1,6 +1,6 @@
 # n8n-nodes-kreatix
 
-n8n community nodes for [Kreatix](https://kreatix.cc), a social media scheduler for people who run many accounts and want to run them like one. With them a workflow can schedule posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Threads, Bluesky, Telegram, Discord and Mastodon, upload videos, read channels and stats, and start when a post is published or fails.
+n8n community nodes for [Kreatix](https://kreatix.cc), a social media scheduler for people who run many accounts and want to run them like one. With them a workflow can schedule posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress, upload videos, read channels and stats, and start when a post is published or fails.
 
 [n8n](https://n8n.io/) is a workflow automation tool with a [fair-code licence](https://docs.n8n.io/sustainable-use-license/).
 
